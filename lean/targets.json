@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-061833-6285-TwoMoveZeroSumScoresEqualAntagonisticPayoffDifferences",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove or disprove that for every two-element subtraction set $S=\\{s_2,s_1\\}$ with $0<s_2<s_1$ and every nonnegative integer heap size $h$, the zero-sum score equals the first player's cumulative payoff minus the second player's cumulative payoff under antagonistic tie-breaking by both players.\n$$\no_{\\mathrm{zs}}(h)=o_{\\mathrm{AvA}}^1(h)-o_{\\mathrm{AvA}}^2(h).\n$$",
+          "title": "Zero-sum scores and antagonistic payoffs in two-move subtraction games",
+          "value": "The conjecture asks whether two distinct move sizes force the optimal zero-sum score and the difference of the antagonistic equilibrium payoffs to agree at every heap size."
+        },
+        "zh": {
+          "statement": "证明或反驳如下猜想。对每个恰含两个元素的减法集 $S=\\{s_2,s_1\\}$，其中 $0<s_2<s_1$，以及每个非负整数堆大小 $h$，零和得分等于双方均采用对抗式破同分规则时先手的累计收益减去后手的累计收益。\n$$\no_{\\mathrm{zs}}(h)=o_{\\mathrm{AvA}}^1(h)-o_{\\mathrm{AvA}}^2(h).\n$$",
+          "title": "两动作减法游戏的零和得分与对抗式收益",
+          "value": "这一猜想考察在恰有两个不同动作的减法游戏中，最优零和得分是否在每个堆大小上都等于对抗式均衡的收益差。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Anjali Bhagat",
+          "Tanmay Kulkarni",
+          "Urban Larsson",
+          "Divya Murali"
+        ],
+        "locator": "Section Five, page twelve, Conjecture Fifteen and the zero-sum recurrence above it. Definition Two spans pages four and five.",
+        "path": "README.md",
+        "prior_credit": "Bhagat, Kulkarni, Larsson, and Murali state the conjecture and define the antagonistic self-interest outcome. They cite Cohensius, Larsson, Meir, and Wahlstedt for the zero-sum recurrence.",
+        "revision": "286b892b2f9a1886fd5969bc3ec68d9228359294",
+        "sha256": "7ab37e4b218d2c8b28e084c9bc102ed020d5fe1f26e5c22c630d557797d60649"
+      },
+      "state": "preparing",
+      "target_digest": "3ddec1478aacffb03adbcd1d923cdda8194557a34316667e6fa757cafabd83a5"
+    }
+  }
 }
