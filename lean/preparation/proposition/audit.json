@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Heap zero and heaps below the smaller move are included in the same universal quantifier.",
+      "clause": "two-positive-moves-and-all-heaps",
+      "conclusion": "The required identity must hold for every heap size for each two-element move set.",
+      "definitions": "The smaller variable denotes the second indexed move in the paper and the larger variable denotes the first indexed move.",
+      "dependencies": "Section One gives the positive-integer rules and nonnegative heaps. Section Four fixes the order of the two move sizes.",
+      "hypotheses": "The smaller move is positive. Strict increase makes the larger move positive and makes the moves distinct.",
+      "nonvacuity": "Move sizes one and two satisfy the restrictions, and heap two makes both moves legal.",
+      "quantifiers": "Quantify over every pair of natural move sizes in strictly increasing order and over every natural heap.",
+      "scope_and_credit": "Section Five, Conjecture Fifteen gives precisely this two-move scope without an additional ratio or dominance restriction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Heap zero is initialized explicitly. At a heap equal to either move size, that move is legal and leads to heap zero.",
+      "clause": "legal-moves-and-terminal-values",
+      "conclusion": "The Lean branches implement no moves, only the smaller move, and both moves. The histories advance by one heap at a time.",
+      "definitions": "The legal set consists of the permitted move sizes at most the current heap. Both payoff processes return zero at a terminal heap.",
+      "dependencies": "Section One supplies the move rule and Definition Two gives the zero continuation payoffs. Section Five gives the zero terminal score.",
+      "hypotheses": "A continuation is used only in a legal branch, so the move is positive and at most the heap.",
+      "nonvacuity": "All three branches occur for move sizes one and two at heaps zero, one, and two respectively.",
+      "quantifiers": "For each heap, the legality test applies to each of the two allowed move sizes.",
+      "scope_and_credit": "The notation for legal moves makes the game rule explicit in both recurrences and applies to both players.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a new heap one larger than the previous heap, the reverse history stores the child for a legal move at the index one less than that move. The index is in bounds.",
+      "clause": "zero-sum-score-recurrence",
+      "conclusion": "The Lean score is an integer and the maximum is over the two candidates when both are legal.",
+      "definitions": "A move contributes its size and reverses the perspective of the child zero-sum value. The mover optimizes over legal choices.",
+      "dependencies": "The recurrence is stated immediately above Conjecture Fifteen, where the authors credit Cohensius, Larsson, Meir, and Wahlstedt.",
+      "hypotheses": "The rules permit only positive moves that fit the heap. The recursive call is to a strictly smaller heap.",
+      "nonvacuity": "The single-move branch uses its sole candidate. When both moves are legal their candidate scores are compared.",
+      "quantifiers": "The recurrence applies at every nonterminal heap for every allowed two-move set.",
+      "scope_and_credit": "The legal maximum is the Section Five scoring rule with the Section One feasibility condition made explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The terminal pair is zero. One legal move fixes the pair. A tie in both coordinates makes either choice return the same ordered pair.",
+      "clause": "antagonistic-payoff-recurrence",
+      "conclusion": "The Lean branch gives the selected ordered pair according to the stated payoff priorities after comparing the legal moves.",
+      "definitions": "The current mover keeps the removed tokens and receives the second coordinate of the continuation. The opponent receives the first coordinate.",
+      "dependencies": "Definition Two on pages four and five defines the dual convention, tie set, and payoff recurrence. Antagonistic play for both players is fixed by the dual.",
+      "hypotheses": "Both players remain antagonistic when roles exchange. First maximize the mover payoff and then minimize the opponent payoff in the tied class.",
+      "nonvacuity": "Even when only the smaller move is legal its removal changes the mover payoff, while large enough heaps allow two candidates.",
+      "quantifiers": "For every allowed set, both players use the antagonistic convention at every subgame and every legal move gives a candidate.",
+      "scope_and_credit": "The clause uses Bhagat, Kulkarni, Larsson, and Murali’s self-interest payoff definition specialized to their both-antagonistic convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The cast preserves the zero payoff at terminal heaps and permits signed values without natural-number truncation.",
+      "clause": "integer-payoff-difference",
+      "conclusion": "The signed result is the first cumulative payoff less the second cumulative payoff.",
+      "definitions": "Each cumulative payoff counts removed tokens as a natural number. The derived difference is an integer.",
+      "dependencies": "Section Five compares the payoff difference with the signed score, in which the second player’s removals are subtracted.",
+      "hypotheses": "The coercions into the integers are applied to each coordinate before subtracting.",
+      "nonvacuity": "A heap equal to the smaller move gives a positive first payoff and a zero second payoff.",
+      "quantifiers": "At each heap the same coordinate order is used when forming the payoff difference.",
+      "scope_and_credit": "The sign convention follows the authors’ displayed Conjecture Fifteen and keeps both payoff coordinates in the displayed order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both table heads exist even at heap zero because each initial history is a singleton and each step adds a head.",
+      "clause": "conjectured-equality",
+      "conclusion": "The zero-sum score equals the mover payoff minus the opponent payoff when both use antagonistic tie-breaking.",
+      "definitions": "The heads of the two reverse histories are the score and the antagonistic payoff pair for the requested heap.",
+      "dependencies": "Section Five, page twelve gives this equality explicitly. Definition Two supplies the self-interest outcome and Section Five supplies the zero-sum outcome.",
+      "hypotheses": "Both histories use the same move sizes and heap and apply their own optimization criterion to legal continuations.",
+      "nonvacuity": "The equality compares values defined for terminal heaps and for heaps admitting one or two moves.",
+      "quantifiers": "The equality belongs under the full quantification over positive ordered move sizes and all nonnegative heaps.",
+      "scope_and_credit": "The four paper authors pose this equality as Conjecture Fifteen after reporting that their two-move search detected no difference.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f053ec8d864c8d6eb1e10aa1c4fd720badd7a66dfdfa2c09226f938d931ca255",
+  "repository": "lean4human/L4H-20261211-061833-6285-TwoMoveZeroSumScoresEqualAntagonisticPayoffDifferences",
+  "reviewer_operation": "site-review-RQINlabQRKezyd2UKmvI7fjaOPYSqCFcqga61bj6MDE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript states the full original Conjecture Fifteen, including its restrictions to exactly two distinct positive move sizes and its quantifier over every heap. Section One determines feasibility, Definition Two supplies the two payoff coordinates and the antagonistic tie rule, and Section Five supplies both the zero-sum recurrence and the signed equality. Both recurrences are represented at terminal and nonterminal heaps. The fixed paper presents the equality as an independent conjecture after reporting a search for discrepancies.",
+  "source_digest": "7ab37e4b218d2c8b28e084c9bc102ed020d5fe1f26e5c22c630d557797d60649",
+  "target_id": "proposition"
+}

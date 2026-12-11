@@ -24,6 +24,30 @@
           "value": "这一猜想考察在恰有两个不同动作的减法游戏中，最优零和得分是否在每个堆大小上都等于对抗式均衡的收益差。"
         }
       },
+      "review": {
+        "boundary_cases": "The singleton initial histories account for heap zero. Positive heaps below the smaller move are terminal. Heaps at or above the smaller move and below the larger move allow only the smaller move. From the larger move onwards both moves are legal. Equal candidate pairs give the same outcome under either legal choice.",
+        "correspondence": {
+          "conclusion": "For each such game position, the optimal zero-sum score equals the first player’s antagonistic equilibrium payoff minus the second player’s payoff, with subtraction in the integers.",
+          "correspondence": "The histories store values from the latest heap down to zero. A legal move selects the entry at the index one below the move size, which is the value at the heap left by that move. Each step applies the relevant recurrence and stores the resulting value.",
+          "definitions": "Section One restricts a move to the number of tokens available. Definition Two supplies the legal set, terminal payoffs, role exchange, and best-own-payoff then least-opponent-payoff rule. Section Five supplies the terminal zero and signed minimax recurrence.",
+          "hypotheses": "Exactly two distinct positive integer moves are encoded by a positive smaller move and a strictly larger move. The heap may be any natural number. Both players have committed to the antagonistic convention.",
+          "reviewer": "site-review-RQINlabQRKezyd2UKmvI7fjaOPYSqCFcqga61bj6MDE",
+          "scope": "Conjecture Fifteen is an independent original two-move conjecture. Theorem Three and Conjecture Four compare friendly and antagonistic payoff pairs. Conjecture Sixteen separately addresses three-move sets under extra conditions.",
+          "source_statement": "Bhagat, Kulkarni, Larsson, and Murali, arXiv version two, Section Five, page twelve, Conjecture Fifteen, beginning with “Consider any” and expressly covering all heap sizes."
+        },
+        "dependencies": "The frozen file imports only Mathlib and uses ordinary natural-number recursion, lists, ordered integer scores, and natural payoff pairs. All the scoring and selection rules are inside the proposition.",
+        "domains": "Move sizes and heap sizes are natural numbers. Payoff coordinates count tokens as natural numbers. The zero-sum score and the difference formed after coercing the payoff coordinates are integers.",
+        "evidence": {
+          "audit_sha256": "a99d20c86397f3444228d324b0aae93e1b809ad080a5ac3b80a57ec6c3e0e84c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f053ec8d864c8d6eb1e10aa1c4fd720badd7a66dfdfa2c09226f938d931ca255"
+        },
+        "nonvacuity": "The move sizes one and two satisfy the hypotheses. Heaps zero, one, and two already exercise the terminal, single-choice, and two-choice branches.",
+        "preparer": "site-publication-286b892b2f9a1886fd5969bc3ec68d9228359294",
+        "reviewer": "site-review-RQINlabQRKezyd2UKmvI7fjaOPYSqCFcqga61bj6MDE",
+        "source_sha256": "7ab37e4b218d2c8b28e084c9bc102ed020d5fe1f26e5c22c630d557797d60649",
+        "target_digest": "3ddec1478aacffb03adbcd1d923cdda8194557a34316667e6fa757cafabd83a5"
+      },
       "source": {
         "authors": [
           "Anjali Bhagat",
@@ -37,7 +61,7 @@
         "revision": "286b892b2f9a1886fd5969bc3ec68d9228359294",
         "sha256": "7ab37e4b218d2c8b28e084c9bc102ed020d5fe1f26e5c22c630d557797d60649"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3ddec1478aacffb03adbcd1d923cdda8194557a34316667e6fa757cafabd83a5"
     }
   }
