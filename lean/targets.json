@@ -34,11 +34,11 @@
         "locator": "Section Five, page twelve, Conjecture Fifteen and the zero-sum recurrence above it. Definition Two spans pages four and five.",
         "path": "README.md",
         "prior_credit": "Bhagat, Kulkarni, Larsson, and Murali state the conjecture and define the antagonistic self-interest outcome. They cite Cohensius, Larsson, Meir, and Wahlstedt for the zero-sum recurrence.",
-        "revision": "286b892b2f9a1886fd5969bc3ec68d9228359294",
-        "sha256": "7ab37e4b218d2c8b28e084c9bc102ed020d5fe1f26e5c22c630d557797d60649"
+        "revision": "e9583778e23afe244e581a6736e8bfd79fec6c13",
+        "sha256": "efdde3a200f65a7e53e8508160a39424affbf964421ec7f26d04e55d15195f85"
       },
       "state": "preparing",
-      "target_digest": "3ddec1478aacffb03adbcd1d923cdda8194557a34316667e6fa757cafabd83a5"
+      "target_digest": "2b054534fd20a6151e8354f1cdb0135bffb4baa3802a75312422a099d73352c9"
     }
   }
 }
