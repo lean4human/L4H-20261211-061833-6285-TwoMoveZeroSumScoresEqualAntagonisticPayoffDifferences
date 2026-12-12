@@ -1,0 +1,114 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Prove or disprove that for every two-element subtraction set $S=\\{s_2,s_1\\}$ with $0<s_2<s_1$ and every nonnegative integer heap size $h$, the zero-sum score equals the first player's cumulative payoff minus the second player's cumulative payoff under antagonistic tie-breaking by both players.",
+      "id": "two-positive-moves-and-all-heaps",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (smaller larger : Nat), 0 < smaller → smaller < larger → ∀ heap : Nat,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The players alternate removing an allowed number of tokens from one heap. The legal moves at heap size $h$ are $S(h)=\\{s\\in S\\mid s\\le h\\}$. If there is no legal move, the zero-sum score and both continuation payoffs are zero.",
+      "id": "legal-moves-and-continuation-index",
+      "lean_fragment": "      Nat.rec (motive := fun _ => List Int) [0] (fun previousHeap values =>\n        let currentHeap := previousHeap + 1\n        let scoreWithMove := fun (move : Nat) =>\n          (move : Int) - (values[move - 1]?).getD 0\n        let score :=\n          if currentHeap < smaller then 0\n          else if currentHeap < larger then scoreWithMove smaller\n          else max (scoreWithMove smaller) (scoreWithMove larger)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If there is no legal move, the zero-sum score and both continuation payoffs are zero.",
+      "id": "terminal-score-and-payoffs",
+      "lean_fragment": "    let zeroSumValues :=\n      Nat.rec (motive := fun _ => List Int) [0] (fun previousHeap values =>\n        let currentHeap := previousHeap + 1\n        let scoreWithMove := fun (move : Nat) =>\n          (move : Int) - (values[move - 1]?).getD 0\n        let score :=\n          if currentHeap < smaller then 0\n          else if currentHeap < larger then scoreWithMove smaller\n          else max (scoreWithMove smaller) (scoreWithMove larger)\n        score :: values) heap\n    let antagonisticValues :=\n      Nat.rec (motive := fun _ => List (Nat × Nat)) [(0, 0)] (fun previousHeap values =>\n        let currentHeap := previousHeap + 1\n        let payoffWithMove := fun (move : Nat) =>\n          let continuation := (values[move - 1]?).getD (0, 0)\n          (move + continuation.2, continuation.1)\n        let payoff :=\n          if currentHeap < smaller then (0, 0)\n          else if currentHeap < larger then payoffWithMove smaller",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In zero-sum play, the first player's removals add to a common score and the second player's removals subtract from it. The optimal score from the current mover's perspective is an integer. At a nonterminal heap it is\n$$\no_{\\mathrm{zs}}(h)=\\max_{s\\in S(h)}\\bigl(s-o_{\\mathrm{zs}}(h-s)\\bigr).\n$$",
+      "id": "zero-sum-recurrence",
+      "lean_fragment": "        let scoreWithMove := fun (move : Nat) =>\n          (move : Int) - (values[move - 1]?).getD 0\n        let score :=\n          if currentHeap < smaller then 0\n          else if currentHeap < larger then scoreWithMove smaller\n          else max (scoreWithMove smaller) (scoreWithMove larger)\n        score :: values) heap",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In self-interest play with both players antagonistic, the pure subgame-perfect equilibrium payoff pair is ordered as current mover and opponent. At a nonterminal heap, a legal move $s$ yields the candidate pair\n$$\n\\bigl(s+o_{\\mathrm{AvA}}^2(h-s),\\,o_{\\mathrm{AvA}}^1(h-s)\\bigr).\n$$",
+      "id": "antagonistic-role-swap",
+      "lean_fragment": "        let payoffWithMove := fun (move : Nat) =>\n          let continuation := (values[move - 1]?).getD (0, 0)\n          (move + continuation.2, continuation.1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Choose a candidate with the largest first coordinate, and among those candidates choose the smallest second coordinate.",
+      "id": "antagonistic-selection",
+      "lean_fragment": "        let payoff :=\n          if currentHeap < smaller then (0, 0)\n          else if currentHeap < larger then payoffWithMove smaller\n          else\n            let smallMove := payoffWithMove smaller\n            let largeMove := payoffWithMove larger\n            if smallMove.1 > largeMove.1 ∨\n                (smallMove.1 = largeMove.1 ∧ smallMove.2 ≤ largeMove.2) then smallMove\n            else largeMove\n        payoff :: values) heap",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove or disprove that for every two-element subtraction set $S=\\{s_2,s_1\\}$ with $0<s_2<s_1$ and every nonnegative integer heap size $h$, the zero-sum score equals the first player's cumulative payoff minus the second player's cumulative payoff under antagonistic tie-breaking by both players.\n$$\no_{\\mathrm{zs}}(h)=o_{\\mathrm{AvA}}^1(h)-o_{\\mathrm{AvA}}^2(h).\n$$",
+      "id": "signed-score-identity",
+      "lean_fragment": "    let zeroSum := (zeroSumValues[0]?).getD 0\n    let antagonistic : Nat × Nat := (antagonisticValues[0]?).getD (0, 0)\n    zeroSum = (antagonistic.1 : Int) - (antagonistic.2 : Int)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e9583778e23afe244e581a6736e8bfd79fec6c13",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement covers every pair of distinct positive integer move sizes and every nonnegative integer heap. It computes the zero-sum score and the antagonistic equilibrium payoffs by backward induction and compares their signed difference.",
+      "credit": "Anjali Bhagat, Tanmay Kulkarni, Urban Larsson, and Divya Murali propose Conjecture Fifteen and define the self-interest outcome. They attribute the zero-sum recurrence to Cohensius, Larsson, Meir, and Wahlstedt.",
+      "motivation": "The authors ask whether optimal zero-sum scoring agrees with the first player’s payoff less the second player’s payoff when both players break self-interest ties antagonistically in a game with two allowed move sizes.",
+      "statement": "Prove or disprove that for every two-element subtraction set $S=\\{s_2,s_1\\}$ with $0<s_2<s_1$ and every nonnegative integer heap size $h$, the zero-sum score equals the first player's cumulative payoff minus the second player's cumulative payoff under antagonistic tie-breaking by both players.\n$$\no_{\\mathrm{zs}}(h)=o_{\\mathrm{AvA}}^1(h)-o_{\\mathrm{AvA}}^2(h).\n$$",
+      "title": "Zero-sum scores and antagonistic payoffs in two-move subtraction games"
+    },
+    "zh": {
+      "contribution": "形式化陈述涵盖任意两个互异的正整数取石数量及任意非负整数堆大小，按递推计算零和得分和对抗式均衡收益，并在整数中比较有符号的收益差。",
+      "credit": "Anjali Bhagat、Tanmay Kulkarni、Urban Larsson 和 Divya Murali 提出猜想十五并定义自利收益。他们将零和递推归功于 Cohensius、Larsson、Meir 和 Wahlstedt。",
+      "motivation": "原作者考察恰有两种取石数量时，两人在自利玩法中均采用对抗式破同分规则所得的先手收益减后手收益，是否总等于最优零和得分。",
+      "statement": "证明或反驳如下猜想。对每个恰含两个元素的减法集 $S=\\{s_2,s_1\\}$，其中 $0<s_2<s_1$，以及每个非负整数堆大小 $h$，零和得分等于双方均采用对抗式破同分规则时先手的累计收益减去后手的累计收益。\n$$\no_{\\mathrm{zs}}(h)=o_{\\mathrm{AvA}}^1(h)-o_{\\mathrm{AvA}}^2(h).\n$$",
+      "title": "两动作减法游戏的零和得分与对抗式收益"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-061833-6285-TwoMoveZeroSumScoresEqualAntagonisticPayoffDifferences",
+  "review_scope": {
+    "boundary_cases": "The heap of size zero has value zero in both recurrences. Below the smaller move both values stay zero. From the smaller move up to but excluding the larger move there is one choice. From the larger move onward both choices are evaluated.",
+    "correspondence": {
+      "conclusion": "The optimal zero-sum score from the starting player’s perspective equals the starting player’s antagonistic equilibrium payoff less the other player’s payoff, with subtraction in the integers.",
+      "correspondence": "The two recurrences record values for smaller heaps in descending order. Each legal move reads the continuation at its size minus one, swaps player roles, and applies the corresponding optimality rule.",
+      "definitions": "Definition Two on pages four and five specializes to an antagonistic convention that is unchanged under swapping the mover and opponent. The game rules on page one restrict each move to a positive allowed size no greater than the remaining heap.",
+      "hypotheses": "The two allowed moves are positive and distinct, so there is a unique increasing order for their sizes. The starting heap is an arbitrary nonnegative integer.",
+      "reviewer": "site-review-uaFUecEiHNEyucwW9h8BuY0u9DGg24YhmAyCl3aJgXo",
+      "scope": "The paper states the equality as one conjecture over all two-move sets and all heaps. The adjacent three-move conjecture and the friendly-versus-antagonistic comparisons in the same paper are separate questions.",
+      "source_statement": "Conjecture Fifteen in Section Five on page twelve asks whether the zero-sum score equals the difference of the two antagonistic equilibrium payoffs for every two-element subtraction set and heap."
+    },
+    "dependencies": "The target imports Mathlib. Natural-number recursion enumerates the earlier rows, lists store the rows, and the payoffs are coerced into integers for the terminal comparison of values.",
+    "domains": "Heap sizes, move sizes, and individual cumulative removals are natural numbers. The zero-sum score and the difference of the cumulative removals are evaluated as integers.",
+    "nonvacuity": "Move sizes one and two satisfy the domain conditions, and every natural-number heap is permitted for that pair. At every legal lookup, positivity and the heap bound make the requested earlier value available.",
+    "preparer": "site-publication-e9583778e23afe244e581a6736e8bfd79fec6c13",
+    "reviewer": "site-review-uaFUecEiHNEyucwW9h8BuY0u9DGg24YhmAyCl3aJgXo",
+    "source_sha256": "efdde3a200f65a7e53e8508160a39424affbf964421ec7f26d04e55d15195f85",
+    "target_digest": "2b054534fd20a6151e8354f1cdb0135bffb4baa3802a75312422a099d73352c9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Anjali Bhagat",
+      "Tanmay Kulkarni",
+      "Urban Larsson",
+      "Divya Murali"
+    ],
+    "locator": "Section Five, page twelve, Conjecture Fifteen and the zero-sum recurrence above it. Definition Two spans pages four and five.",
+    "path": "README.md",
+    "prior_credit": "Bhagat, Kulkarni, Larsson, and Murali state the conjecture and define the antagonistic self-interest outcome. They cite Cohensius, Larsson, Meir, and Wahlstedt for the zero-sum recurrence.",
+    "revision": "e9583778e23afe244e581a6736e8bfd79fec6c13",
+    "sha256": "efdde3a200f65a7e53e8508160a39424affbf964421ec7f26d04e55d15195f85"
+  },
+  "source_digest": "efdde3a200f65a7e53e8508160a39424affbf964421ec7f26d04e55d15195f85",
+  "sources": {
+    "README.md": {
+      "sha256": "efdde3a200f65a7e53e8508160a39424affbf964421ec7f26d04e55d15195f85"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (smaller larger : Nat), 0 < smaller → smaller < larger → ∀ heap : Nat,\n    -- Previous values are stored from the most recent heap down to zero.\n    -- At a new heap, a legal move of size s uses index s minus one.\n    let zeroSumValues :=\n      Nat.rec (motive := fun _ => List Int) [0] (fun previousHeap values =>\n        let currentHeap := previousHeap + 1\n        let scoreWithMove := fun (move : Nat) =>\n          (move : Int) - (values[move - 1]?).getD 0\n        let score :=\n          if currentHeap < smaller then 0\n          else if currentHeap < larger then scoreWithMove smaller\n          else max (scoreWithMove smaller) (scoreWithMove larger)\n        score :: values) heap\n    let antagonisticValues :=\n      Nat.rec (motive := fun _ => List (Nat × Nat)) [(0, 0)] (fun previousHeap values =>\n        let currentHeap := previousHeap + 1\n        let payoffWithMove := fun (move : Nat) =>\n          let continuation := (values[move - 1]?).getD (0, 0)\n          (move + continuation.2, continuation.1)\n        let payoff :=\n          if currentHeap < smaller then (0, 0)\n          else if currentHeap < larger then payoffWithMove smaller\n          else\n            let smallMove := payoffWithMove smaller\n            let largeMove := payoffWithMove larger\n            if smallMove.1 > largeMove.1 ∨\n                (smallMove.1 = largeMove.1 ∧ smallMove.2 ≤ largeMove.2) then smallMove\n            else largeMove\n        payoff :: values) heap\n    let zeroSum := (zeroSumValues[0]?).getD 0\n    let antagonistic : Nat × Nat := (antagonisticValues[0]?).getD (0, 0)\n    zeroSum = (antagonistic.1 : Int) - (antagonistic.2 : Int)\n",
+    "state": "preparing",
+    "target_digest": "2b054534fd20a6151e8354f1cdb0135bffb4baa3802a75312422a099d73352c9"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The heap binder includes zero, and the two hypotheses permit consecutive move sizes.",
+      "clause": "two-positive-moves-and-all-heaps",
+      "conclusion": "For every admissible pair of moves the claimed score identity is asserted at every heap.",
+      "definitions": "The increasing ordered pair represents a two-element subtraction set uniquely.",
+      "dependencies": "The domain uses natural numbers and their strict order from Mathlib.",
+      "hypotheses": "The smaller size is positive and less than the larger size, which also makes the larger size positive.",
+      "nonvacuity": "Move sizes one and two satisfy both hypotheses and allow any natural heap.",
+      "quantifiers": "The universal binders range over each smaller size, each larger size, and each natural heap.",
+      "scope_and_credit": "Section One supplies the positive move and heap domains, and Section Five states Conjecture Fifteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The smaller move enters at equality with the smaller size, and the larger move enters at equality with its size.",
+      "clause": "legal-moves-and-continuation-index",
+      "conclusion": "The first branch has no legal move, the second has only the smaller move, and the third has both.",
+      "definitions": "A move from the fixed subtraction set is legal exactly when it is no larger than the current heap.",
+      "dependencies": "The list before a step stores the preceding heap values in descending heap order. The legal index selects the heap reduced by the move size.",
+      "hypotheses": "The move is positive and legal, so its size minus one is a valid index in the preceding rows.",
+      "nonvacuity": "For move sizes one and two, heaps zero, one, and two witness the three legality cases.",
+      "quantifiers": "The same two moves are tested for legality at each heap in both recurrences.",
+      "scope_and_credit": "The admissibility rule comes from the opening game rules and the legal set in Definition Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The initial rows seed zero even before the first recursive update. Removing the whole heap subsequently reads those rows.",
+      "clause": "terminal-score-and-payoffs",
+      "conclusion": "The score recursion emits integer zero and the payoff recursion emits the pair of natural zeros.",
+      "definitions": "The score is zero and the continuation payoff for each player is zero when play stops.",
+      "dependencies": "Both recurrences use explicit base rows and explicit terminal branches at each positive heap.",
+      "hypotheses": "The terminal condition is that the heap is smaller than the smaller positive move.",
+      "nonvacuity": "Heap zero is terminal for every allowed pair of moves, and a larger minimum move also permits positive terminal heaps.",
+      "quantifiers": "The terminal rules apply at every heap with no legal move, including the initial zero heap.",
+      "scope_and_credit": "Definition Two states that both self-interest payoffs vanish at terminal heaps. Section Five gives the corresponding zero-sum rule.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If the move exhausts the heap, the continuation score is zero. If two candidates tie, their maximum is their common value.",
+      "clause": "zero-sum-recurrence",
+      "conclusion": "The current mover selects the maximum candidate, with direct selection when the legal move is unique.",
+      "definitions": "A candidate is the number removed less the optimal continuation score from the next mover’s perspective.",
+      "dependencies": "The list stores integer scores. The signed subtraction occurs after coercing the move size to an integer.",
+      "hypotheses": "The formula applies when a legal move exists, and each continuation is at a strictly smaller heap.",
+      "nonvacuity": "At a heap equal to the smaller move the unique candidate is the smaller move less the zero score at heap zero.",
+      "quantifiers": "Each nonterminal heap evaluates the zero-sum candidate for every legal move in the two-element set.",
+      "scope_and_credit": "Section Five prints the zero-sum recurrence and cites Cohensius, Larsson, Meir, and Wahlstedt. The game rules restrict its maximum to legal moves.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A move that exhausts the heap gives the removed size to the mover and zero to the opponent.",
+      "clause": "antagonistic-role-swap",
+      "conclusion": "The candidate has the same mover-first payoff order as the outcome at the current heap.",
+      "definitions": "The next mover is the current opponent. The current mover adds the removal to the second continuation coordinate and the opponent receives the first.",
+      "dependencies": "A valid earlier row provides two natural-number coordinates, and the only arithmetic in the candidate is natural addition.",
+      "hypotheses": "The subtraction set remains fixed across the move and the two antagonistic conventions agree after swapping the players.",
+      "nonvacuity": "At the heap equal to the smaller move there is a candidate with that positive first coordinate and zero second coordinate.",
+      "quantifiers": "For every legal move at a nonterminal heap the payoff recurrence forms an ordered candidate pair.",
+      "scope_and_credit": "Definition Two describes the dual convention and its conditional payoff pair. Under antagonistic play by both players the dual convention is identical.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With a single move the candidate is forced. When both coordinates agree, either move produces the same payoff pair.",
+      "clause": "antagonistic-selection",
+      "conclusion": "The chosen candidate realizes the preferred payoff pair under the committed antagonistic convention.",
+      "definitions": "The mover first maximizes their own coordinate and then minimizes the opponent’s coordinate among their best moves.",
+      "dependencies": "The comparisons use the natural-number order on both coordinates from the payoff recurrence.",
+      "hypotheses": "At the two-choice branch both payoff pairs come from legal moves, and secondary comparison requires equal first coordinates.",
+      "nonvacuity": "The rule covers heaps at and above the larger allowed move, where its two-choice branch can be reached.",
+      "quantifiers": "The selection rule applies at every nonterminal heap, comparing both candidates when both moves are legal.",
+      "scope_and_credit": "Definition Two on page five prescribes minimization among tied best moves for an antagonistic player and notes equality of payoffs under a complete tie.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Heap zero gives equality of zeros. The signed operation retains its meaning when the second payoff exceeds the first.",
+      "clause": "signed-score-identity",
+      "conclusion": "The zero-sum integer score equals the first antagonistic payoff less the second after converting each payoff to an integer.",
+      "definitions": "The first accumulated payoff belongs to the starting player, and the second accumulated payoff belongs to the other player.",
+      "dependencies": "The replacement types the selected payoff row as a pair of naturals before the explicit integer conversions in the equality.",
+      "hypotheses": "The two values at the current heap are read from the front of the corresponding tables, built for the same legal move set.",
+      "nonvacuity": "For move sizes one and two at heap one, the comparison concerns a nonzero score and a payoff pair whose first coordinate is positive.",
+      "quantifiers": "The equality applies to each heap of each pair of distinct positive move sizes under the outer universal binders.",
+      "scope_and_credit": "Conjecture Fifteen is the four authors’ exact two-move comparison. Its direction is the equality of the zero-sum score with the first payoff less the second.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "07231da7665edbd0b1cf59b3efb1f29bf2dc59bf25e3ab8257048d26bcdfd9a4",
+  "repository": "lean4human/L4H-20261211-061833-6285-TwoMoveZeroSumScoresEqualAntagonisticPayoffDifferences",
+  "reviewer_operation": "site-review-uaFUecEiHNEyucwW9h8BuY0u9DGg24YhmAyCl3aJgXo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement covers precisely the two positive move sizes and all nonnegative heaps in Conjecture Fifteen. The game rules on page one and Definition Two yield the legal move set, terminal outcomes, the swapped candidate pair, and the antagonistic comparison. Section Five supplies the signed zero-sum recurrence and the conjectured equality. Both tables model the boundary heaps and both casts in the equality preserve the stated order of subtraction. The neighboring three-move conjecture and the friendly-versus-antagonistic questions have their own source coordinates.",
+  "source_digest": "efdde3a200f65a7e53e8508160a39424affbf964421ec7f26d04e55d15195f85",
+  "target_id": "proposition"
+}
