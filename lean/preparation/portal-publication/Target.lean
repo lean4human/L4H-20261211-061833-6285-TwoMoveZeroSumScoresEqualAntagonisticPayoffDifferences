@@ -31,5 +31,5 @@ def wishpool_target_prop : Prop :=
             else largeMove
         payoff :: values) heap
     let zeroSum := (zeroSumValues[0]?).getD 0
-    let antagonistic := (antagonisticValues[0]?).getD (0, 0)
+    let antagonistic : Nat × Nat := (antagonisticValues[0]?).getD (0, 0)
     zeroSum = (antagonistic.1 : Int) - (antagonistic.2 : Int)

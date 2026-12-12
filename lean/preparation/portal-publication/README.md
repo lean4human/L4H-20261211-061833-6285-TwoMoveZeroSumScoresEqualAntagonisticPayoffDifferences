@@ -33,3 +33,20 @@ The portal freezes the statement below and registers the exact [Lean target](../
     \bigl(s+o_{\mathrm{AvA}}^2(h-s),\,o_{\mathrm{AvA}}^1(h-s)\bigr).
     $$
     Choose a candidate with the largest first coordinate, and among those candidates choose the smallest second coordinate. The subtraction in the conjecture is taken in $\mathbb{Z}$.
+
+## Source attribution
+
+Authors: Anjali Bhagat, Tanmay Kulkarni, Urban Larsson, Divya Murali
+
+Location: Section Five, page twelve, Conjecture Fifteen and the zero-sum recurrence above it. Definition Two spans pages four and five.
+
+Bhagat, Kulkarni, Larsson, and Murali state the conjecture and define the antagonistic self-interest outcome. They cite Cohensius, Larsson, Meir, and Wahlstedt for the zero-sum recurrence.
+
+Previous manuscript commit: `286b892b2f9a1886fd5969bc3ec68d9228359294`
+
+## 中文题面
+
+证明或反驳如下猜想。对每个恰含两个元素的减法集 $S=\{s_2,s_1\}$，其中 $0<s_2<s_1$，以及每个非负整数堆大小 $h$，零和得分等于双方均采用对抗式破同分规则时先手的累计收益减去后手的累计收益。
+$$
+o_{\mathrm{zs}}(h)=o_{\mathrm{AvA}}^1(h)-o_{\mathrm{AvA}}^2(h).
+$$
