@@ -24,6 +24,30 @@
           "value": "这一猜想考察在恰有两个不同动作的减法游戏中，最优零和得分是否在每个堆大小上都等于对抗式均衡的收益差。"
         }
       },
+      "review": {
+        "boundary_cases": "The heap of size zero has value zero in both recurrences. Below the smaller move both values stay zero. From the smaller move up to but excluding the larger move there is one choice. From the larger move onward both choices are evaluated.",
+        "correspondence": {
+          "conclusion": "The optimal zero-sum score from the starting player’s perspective equals the starting player’s antagonistic equilibrium payoff less the other player’s payoff, with subtraction in the integers.",
+          "correspondence": "The two recurrences record values for smaller heaps in descending order. Each legal move reads the continuation at its size minus one, swaps player roles, and applies the corresponding optimality rule.",
+          "definitions": "Definition Two on pages four and five specializes to an antagonistic convention that is unchanged under swapping the mover and opponent. The game rules on page one restrict each move to a positive allowed size no greater than the remaining heap.",
+          "hypotheses": "The two allowed moves are positive and distinct, so there is a unique increasing order for their sizes. The starting heap is an arbitrary nonnegative integer.",
+          "reviewer": "site-review-uaFUecEiHNEyucwW9h8BuY0u9DGg24YhmAyCl3aJgXo",
+          "scope": "The paper states the equality as one conjecture over all two-move sets and all heaps. The adjacent three-move conjecture and the friendly-versus-antagonistic comparisons in the same paper are separate questions.",
+          "source_statement": "Conjecture Fifteen in Section Five on page twelve asks whether the zero-sum score equals the difference of the two antagonistic equilibrium payoffs for every two-element subtraction set and heap."
+        },
+        "dependencies": "The target imports Mathlib. Natural-number recursion enumerates the earlier rows, lists store the rows, and the payoffs are coerced into integers for the terminal comparison of values.",
+        "domains": "Heap sizes, move sizes, and individual cumulative removals are natural numbers. The zero-sum score and the difference of the cumulative removals are evaluated as integers.",
+        "evidence": {
+          "audit_sha256": "ea664524395496c54871f5f1b3bc4eb058fc24e59d1e69f99cf94a18e9deb554",
+          "owner_pull_request": 2,
+          "proposal_sha256": "07231da7665edbd0b1cf59b3efb1f29bf2dc59bf25e3ab8257048d26bcdfd9a4"
+        },
+        "nonvacuity": "Move sizes one and two satisfy the domain conditions, and every natural-number heap is permitted for that pair. At every legal lookup, positivity and the heap bound make the requested earlier value available.",
+        "preparer": "site-publication-e9583778e23afe244e581a6736e8bfd79fec6c13",
+        "reviewer": "site-review-uaFUecEiHNEyucwW9h8BuY0u9DGg24YhmAyCl3aJgXo",
+        "source_sha256": "efdde3a200f65a7e53e8508160a39424affbf964421ec7f26d04e55d15195f85",
+        "target_digest": "2b054534fd20a6151e8354f1cdb0135bffb4baa3802a75312422a099d73352c9"
+      },
       "source": {
         "authors": [
           "Anjali Bhagat",
@@ -37,7 +61,7 @@
         "revision": "e9583778e23afe244e581a6736e8bfd79fec6c13",
         "sha256": "efdde3a200f65a7e53e8508160a39424affbf964421ec7f26d04e55d15195f85"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2b054534fd20a6151e8354f1cdb0135bffb4baa3802a75312422a099d73352c9"
     }
   }
